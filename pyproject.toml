@@ -1,0 +1,36 @@
+[project]
+name = "arm-egov-budget"
+version = "0.1.0"
+description = "Collector and trilingual DuckDB database for Armenia's e-gov interactive budget"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "duckdb>=1.1",
+    "lxml>=5.0",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.5"]
+notebook = [
+    "jupyterlab>=4",
+    "matplotlib>=3.8",
+    "nbclient>=0.10",
+    "nbformat>=5.9",
+    "ipykernel>=6",
+    "pandas>=2.0",
+]
+
+[project.scripts]
+arm-egov-budget = "arm_egov_budget.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"

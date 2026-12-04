@@ -1,0 +1,56 @@
+{
+  "collected_at": "2026-12-04T05:01:16.147677+00:00",
+  "source": "https://www.e-gov.am/interactive-budget/",
+  "current_year": 2026,
+  "listed_archive_years": [
+    2016,
+    2017,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "probed_years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "published_years": [
+    2016,
+    2017,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2026
+  ],
+  "unavailable_years": [
+    2018,
+    2025
+  ],
+  "localized_sections": {
+    "en": false,
+    "ru": false
+  },
+  "datasets": [
+    "GOV_BUDGET",
+    "GOV_CONTR",
+    "GOV_GROUP",
+    "GOV_CONTR_F",
+    "GOV_ITEM",
+    "GOV_MIN"
+  ],
+  "n_files_available": 54
+}

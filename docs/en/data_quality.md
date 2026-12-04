@@ -1,0 +1,31 @@
+# Data quality
+
+Generated from DuckDB by `make docs`; do not edit manually.
+
+The database contains **323,292 raw XML rows**, **33,072 allocations**, **138,568 contracts** and **399,421 attachment links** (386,410 unique URLs).
+
+| check | status |
+|---|---|
+| Available XML files | PASS |
+| Source/parsed row counts | PASS |
+| XML control-byte recovery | WARN |
+| Source year gaps | WARN |
+| Translation coverage | WARN |
+| Exact functional classification labels | WARN |
+| Ministry labels | WARN |
+| Expense-item labels | PASS |
+| Contract/attachment joins | PASS |
+| Attachment download state | INFO |
+| Row totals | INFO |
+| `source_empty_labels` | INFO |
+| `monetary_raw_consistency` | PASS |
+
+## Notes
+
+- **1,211 allocation rows** have no exact group/subgroup/class/program label in the same year's `GOV_GROUP`; their codes and values remain available.
+- **16 allocation rows** use ministry code `000000`, which is absent from `GOV_MIN`; no institution name is invented for them.
+- One current `GOV_GROUP.XML` contains four forbidden `0x02` control bytes. They are removed only in the parsed copy; original bytes and diagnostics are preserved.
+- Machine translations are not human-reviewed unless `translation.reviewed` is true. Beneficiary proper names are intentionally not translated.
+- Attachment catalogue rows are not downloaded documents. Consult `v_contract_attachment.download_status` and `attachment_download` for actual retrieval state.
+
+Run `make qc` for numeric details of every check.
