@@ -18,9 +18,7 @@ class ParsedXML:
         return "recovered" if self.errors else "ok"
 
 
-def parse_xml(path: Path) -> ParsedXML:
-    raw = path.read_bytes()
-
+def parse_xml_bytes(raw: bytes, source) -> ParsedXML:
     def parse(data: bytes):
         parser = etree.XMLParser(recover=False, resolve_entities=False, no_network=True, huge_tree=True)
         return etree.fromstring(data, parser=parser)
@@ -35,7 +33,7 @@ def parse_xml(path: Path) -> ParsedXML:
         root = parse(cleaned)
         errors.append(f"Removed {n_controls} forbidden XML 1.0 control bytes; original bytes are retained in data/raw")
     if root is None or root.tag != "DATAPACKET":
-        raise ValueError(f"Not an e-gov XML datapacket: {path}")
+        raise ValueError(f"Not an e-gov XML datapacket: {source}")
     fields = [
         {
             "field_index": index,
@@ -49,8 +47,12 @@ def parse_xml(path: Path) -> ParsedXML:
     rows = [dict(element.attrib) for element in root.xpath("./ROWDATA/ROW")]
     source_rows = len(re.findall(br"<ROW(?:\s|>)", raw))
     if source_rows != len(rows):
-        raise ValueError(f"XML parsing lost rows in {path}: {source_rows} source rows, {len(rows)} parsed rows")
+        raise ValueError(f"XML parsing lost rows in {source}: {source_rows} source rows, {len(rows)} parsed rows")
     return ParsedXML(fields=fields, rows=rows, source_rows=source_rows, errors=errors)
+
+
+def parse_xml(path: Path) -> ParsedXML:
+    return parse_xml_bytes(path.read_bytes(), path)
 
 
 def attributes_json(attributes: dict) -> str:

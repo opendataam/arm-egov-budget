@@ -1,6 +1,20 @@
 # Database
 
-The working database is `data/arm_egov_budget.duckdb`. It is rebuilt atomically from the local HTML/XML snapshot; source files are never modified. All tables and columns are also listed in the [generated data dictionary](../data_dictionary.md).
+The canonical database is `data/arm_egov_budget.duckdb.zst`. A working `data/arm_egov_budget.duckdb` is only a generated, ignored copy restored when needed. The database is rebuilt atomically from compressed XML; original compressed sources are never modified. All tables and columns are listed in the [generated data dictionary](../data_dictionary.md).
+
+## Compressed storage and Parquet
+
+- 54 source XML files occupy **8,066,347 bytes** as `.XML.zst` instead of 71,701,419 bytes uncompressed.
+- The DuckDB snapshot occupies **about 56.6 MB** as `.duckdb.zst` instead of 159,657,984 bytes uncompressed.
+- All 20 tables/views are also available in `data/parquet/` with ZStandard compression, occupying **about 60.5 MB**.
+
+Every Parquet object passed exact two-way `EXCEPT ALL` verification. XML and DuckDB snapshots were decompressed and checked against their original SHA-256 values. See `data/catalog/snapshot.json` and `data/parquet/manifest.json`.
+
+Use `make decompress` to restore the working DuckDB, `make extract-xml` to restore original XML, or query Parquet without restoration:
+
+```bash
+duckdb -c "SELECT * FROM read_parquet('data/parquet/v_budget_by_group.parquet') WHERE budget_year = 2024 LIMIT 5"
+```
 
 ## Grain and main objects
 

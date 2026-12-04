@@ -8,6 +8,7 @@ import duckdb
 
 from . import config
 from .http import Client
+from .storage import readable_database
 from .utils import clean_text, stable_id
 
 log = logging.getLogger(__name__)
@@ -47,19 +48,18 @@ def translated(records, source_text, lang: str):
 
 
 def required_texts() -> list[str]:
-    if not config.DUCKDB_PATH.exists():
-        raise FileNotFoundError("Build the database first")
-    connection = duckdb.connect(str(config.DUCKDB_PATH), read_only=True)
-    queries = [
-        "SELECT name_hy FROM dim_budget_group",
-        "SELECT name_hy FROM dim_ministry",
-        "SELECT name_hy FROM dim_expense_item",
-        "SELECT title FROM meta_page WHERE lang = 'hy'",
-    ]
-    texts = set()
-    for query in queries:
-        texts.update(row[0] for row in connection.execute(query).fetchall())
-    connection.close()
+    with readable_database() as path:
+        connection = duckdb.connect(str(path), read_only=True)
+        queries = [
+            "SELECT name_hy FROM dim_budget_group",
+            "SELECT name_hy FROM dim_ministry",
+            "SELECT name_hy FROM dim_expense_item",
+            "SELECT title FROM meta_page WHERE lang = 'hy'",
+        ]
+        texts = set()
+        for query in queries:
+            texts.update(row[0] for row in connection.execute(query).fetchall())
+        connection.close()
     return sorted({clean_text(text) for text in texts if contains_armenian(text)})
 
 
@@ -67,7 +67,7 @@ def write_labels(records: dict[str, dict]) -> None:
     LABELS_PATH.parent.mkdir(parents=True, exist_ok=True)
     temporary = LABELS_PATH.with_suffix(".tmp")
     with temporary.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=FIELDS)
+        writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\n")
         writer.writeheader()
         for source_text in sorted(records):
             record = records[source_text]

@@ -1,0 +1,1150 @@
+{
+  "format_version": 2,
+  "created_at": "2026-12-04T09:26:48.603811+00:00",
+  "source_database": {
+    "file": "arm_egov_budget.duckdb",
+    "size_bytes": 159657984,
+    "sha256": "d3a64269224a49c0147ab5dc9b5d5af2cd858a0ec84f537db1c2722cce3a4f82"
+  },
+  "compressed_database": {
+    "file": "arm_egov_budget.duckdb.zst",
+    "compression": "zstd",
+    "level": 19,
+    "size_bytes": 56580349,
+    "sha256": "093b5440d832eddba4b6793c5d46127d278e9bf9014bb6fd72f64ae8526165f5"
+  },
+  "source_xml": {
+    "compression": "zstd",
+    "level": 19,
+    "files": 54,
+    "original_bytes": 71701419,
+    "compressed_bytes": 8066347,
+    "uncompressed_files_removed": 0
+  },
+  "parquet_compression": "ZStandard",
+  "parquet_size_bytes": 60470263,
+  "verification": "Exact two-way EXCEPT ALL comparison for every table and view; decompressed XML and DuckDB SHA-256 verification",
+  "compression_ratio": 2.822,
+  "objects": [
+    {
+      "name": "attachment_download",
+      "kind": "table",
+      "file": "attachment_download.parquet",
+      "rows": 386410,
+      "columns": [
+        {
+          "name": "resolved_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "host",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "http_status",
+          "type": "INTEGER"
+        },
+        {
+          "name": "content_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "size_bytes",
+          "type": "BIGINT"
+        },
+        {
+          "name": "sha256",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "local_path",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fetched_at",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "error",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 4847204,
+      "sha256": "261039ba4a1a2c2bcff8a121aeaa78607750491817fe9685bd0221093a8a8834",
+      "verified": true
+    },
+    {
+      "name": "budget_allocation",
+      "kind": "table",
+      "file": "budget_allocation.parquet",
+      "rows": 33072,
+      "columns": [
+        {
+          "name": "budget_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "group_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "subgroup_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "class_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "program_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ministry_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "item_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "plan_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "change_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "amount_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "contract_group_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "snapshot_date",
+          "type": "DATE"
+        },
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 411175,
+      "sha256": "068b9a9cb780a2f422df3d500d7fbb1f0f7bc5f4c922301b00c388798bfba9f1",
+      "verified": true
+    },
+    {
+      "name": "contract_attachment",
+      "kind": "table",
+      "file": "contract_attachment.parquet",
+      "rows": 399421,
+      "columns": [
+        {
+          "name": "attachment_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "budget_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "source_row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "contract_group_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "contract_number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "attachment_kind",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "attachment_seq",
+          "type": "INTEGER"
+        },
+        {
+          "name": "original_reference",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "resolved_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 16711523,
+      "sha256": "c2fa3c1335bf76b5143c893f5efe83c4f6842af6dfdbaaf629fed58fbe887069",
+      "verified": true
+    },
+    {
+      "name": "dim_budget_group",
+      "kind": "table",
+      "file": "dim_budget_group.parquet",
+      "rows": 9840,
+      "columns": [
+        {
+          "name": "budget_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "group_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "subgroup_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "class_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "program_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "text_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_data_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        }
+      ],
+      "size_bytes": 299502,
+      "sha256": "9771a842158bfcff6b08c683f27f1f50c5990a1e08dd6fe1add82dcc0ece6f72",
+      "verified": true
+    },
+    {
+      "name": "dim_expense_item",
+      "kind": "table",
+      "file": "dim_expense_item.parquet",
+      "rows": 1611,
+      "columns": [
+        {
+          "name": "budget_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "item_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "text_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_data_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        }
+      ],
+      "size_bytes": 20055,
+      "sha256": "86e6a3e66b3fff8446f4c99d2869cacde5e52845d4fe4cd965c439326da8c474",
+      "verified": true
+    },
+    {
+      "name": "dim_ministry",
+      "kind": "table",
+      "file": "dim_ministry.parquet",
+      "rows": 1633,
+      "columns": [
+        {
+          "name": "budget_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "ministry_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "text_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_data_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        }
+      ],
+      "size_bytes": 23942,
+      "sha256": "65cb2e96b8a950facca01d48b0b0f25c02d24b13eb13a7491be6f3193edf4560",
+      "verified": true
+    },
+    {
+      "name": "meta_collection",
+      "kind": "table",
+      "file": "meta_collection.parquet",
+      "rows": 1,
+      "columns": [
+        {
+          "name": "collected_at",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "current_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "listed_archive_years_json",
+          "type": "JSON"
+        },
+        {
+          "name": "probed_years_json",
+          "type": "JSON"
+        },
+        {
+          "name": "published_years_json",
+          "type": "JSON"
+        },
+        {
+          "name": "unavailable_years_json",
+          "type": "JSON"
+        },
+        {
+          "name": "datasets_json",
+          "type": "JSON"
+        },
+        {
+          "name": "n_files_available",
+          "type": "INTEGER"
+        }
+      ],
+      "size_bytes": 2714,
+      "sha256": "9a97d5aa9d5228c7e69091cd5ce6474d5f61ff504d31050e258cecba3e219f9c",
+      "verified": true
+    },
+    {
+      "name": "meta_field",
+      "kind": "table",
+      "file": "meta_field.parquet",
+      "rows": 342,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "field_index",
+          "type": "INTEGER"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "field_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "width",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "subtype",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 2429,
+      "sha256": "7577df38350fb062734eb92c81b8df56011c71ea8a244dc7279c3bb0d49a3f2b",
+      "verified": true
+    },
+    {
+      "name": "meta_file",
+      "kind": "table",
+      "file": "meta_file.parquet",
+      "rows": 66,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "budget_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "dataset",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_lang",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "http_status",
+          "type": "INTEGER"
+        },
+        {
+          "name": "fetched_at",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "local_path",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "size_bytes",
+          "type": "BIGINT"
+        },
+        {
+          "name": "sha256",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "compression",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "compressed_size_bytes",
+          "type": "BIGINT"
+        },
+        {
+          "name": "compressed_sha256",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_rows",
+          "type": "INTEGER"
+        },
+        {
+          "name": "parsed_rows",
+          "type": "INTEGER"
+        },
+        {
+          "name": "parse_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parse_errors_json",
+          "type": "JSON"
+        }
+      ],
+      "size_bytes": 9486,
+      "sha256": "721e88b2e3cf2a1c8019e0e36a98373ec597d584d3dfee07e24549da3e88f1cc",
+      "verified": true
+    },
+    {
+      "name": "meta_language",
+      "kind": "table",
+      "file": "meta_language.parquet",
+      "rows": 3,
+      "columns": [
+        {
+          "name": "lang",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_native",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "source_section_available",
+          "type": "BOOLEAN"
+        }
+      ],
+      "size_bytes": 712,
+      "sha256": "b619e0290e0bcb05149b38f0625a3a49ce2ced9ab1e061ca526d985a3d870790",
+      "verified": true
+    },
+    {
+      "name": "meta_page",
+      "kind": "table",
+      "file": "meta_page.parquet",
+      "rows": 13,
+      "columns": [
+        {
+          "name": "page_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "lang",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "budget_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "final_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "http_status",
+          "type": "INTEGER"
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "title_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "data_base_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "is_current",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "listed_on_main",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "recognized_section",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "fetched_at",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "size_bytes",
+          "type": "BIGINT"
+        },
+        {
+          "name": "sha256",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "local_path",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 4859,
+      "sha256": "77372946400fa347f41d7073624c70adf4c99f57a5b3982f459c35bbdd7f5b43",
+      "verified": true
+    },
+    {
+      "name": "procurement_contract",
+      "kind": "table",
+      "file": "procurement_contract.parquet",
+      "rows": 138568,
+      "columns": [
+        {
+          "name": "budget_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "contract_group_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "contract_number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "reference_number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "contract_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "paid_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "advance_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "paid_advance_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "start_date",
+          "type": "DATE"
+        },
+        {
+          "name": "end_date",
+          "type": "DATE"
+        },
+        {
+          "name": "beneficiary_name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "snapshot_date",
+          "type": "DATE"
+        },
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 3558186,
+      "sha256": "46e950e3a6a4b1e4eb77492c1caf0e238aed6de312906ddec3655291f98807b5",
+      "verified": true
+    },
+    {
+      "name": "qc_summary",
+      "kind": "table",
+      "file": "qc_summary.parquet",
+      "rows": 13,
+      "columns": [
+        {
+          "name": "check_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "details",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 1387,
+      "sha256": "6a0a3b2eea1074eb8de473a8ed4f063c808bac39036a3b6ccc74f3ed2546d59d",
+      "verified": true
+    },
+    {
+      "name": "raw_xml_row",
+      "kind": "table",
+      "file": "raw_xml_row.parquet",
+      "rows": 323292,
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "attributes_json",
+          "type": "JSON"
+        }
+      ],
+      "size_bytes": 11641970,
+      "sha256": "64201bcfbb0aad21c2e4144aa47e5f3d712152ff6a8ea99cf921978708487741",
+      "verified": true
+    },
+    {
+      "name": "translation",
+      "kind": "table",
+      "file": "translation.parquet",
+      "rows": 2468,
+      "columns": [
+        {
+          "name": "text_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "method",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "reviewed",
+          "type": "BOOLEAN"
+        }
+      ],
+      "size_bytes": 235574,
+      "sha256": "d6b58c45a5594973bf9920a94ea7c039771e9b45b35b5ad7e2d7577ed9c7f660",
+      "verified": true
+    },
+    {
+      "name": "v_budget_allocation",
+      "kind": "view",
+      "file": "v_budget_allocation.parquet",
+      "rows": 33072,
+      "columns": [
+        {
+          "name": "budget_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "group_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "subgroup_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "class_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "program_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "group_name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "group_name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "group_name_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ministry_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ministry_name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ministry_name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ministry_name_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "item_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "item_name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "item_name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "item_name_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "plan_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "change_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "adjusted_plan_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "amount_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "execution_pct",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "contract_group_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "snapshot_date",
+          "type": "DATE"
+        },
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 937100,
+      "sha256": "856aa78186cc205b53649f254d56f2b1953bc7d136a660ab3879568a0e32bea7",
+      "verified": true
+    },
+    {
+      "name": "v_budget_by_group",
+      "kind": "view",
+      "file": "v_budget_by_group.parquet",
+      "rows": 99,
+      "columns": [
+        {
+          "name": "budget_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "group_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "group_name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "group_name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "group_name_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "allocation_rows",
+          "type": "BIGINT"
+        },
+        {
+          "name": "plan_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "change_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "adjusted_plan_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "amount_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "execution_pct",
+          "type": "DOUBLE"
+        }
+      ],
+      "size_bytes": 7441,
+      "sha256": "75fc39e2d94b93dff1ebb3285ca057bd394d98625e6126fd969cf4d8326e2900",
+      "verified": true
+    },
+    {
+      "name": "v_budget_by_ministry",
+      "kind": "view",
+      "file": "v_budget_by_ministry.parquet",
+      "rows": 878,
+      "columns": [
+        {
+          "name": "budget_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "ministry_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ministry_name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ministry_name_en",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "ministry_name_ru",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "allocation_rows",
+          "type": "BIGINT"
+        },
+        {
+          "name": "plan_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "change_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "adjusted_plan_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "amount_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "execution_pct",
+          "type": "DOUBLE"
+        }
+      ],
+      "size_bytes": 34779,
+      "sha256": "e0ca4104d2f40e450e6bd472d5d0ba1f4518334699f7349137c8adb5eded8019",
+      "verified": true
+    },
+    {
+      "name": "v_contract_attachment",
+      "kind": "view",
+      "file": "v_contract_attachment.parquet",
+      "rows": 399421,
+      "columns": [
+        {
+          "name": "attachment_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "budget_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "source_row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "contract_group_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "contract_number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "attachment_kind",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "attachment_seq",
+          "type": "INTEGER"
+        },
+        {
+          "name": "original_reference",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "resolved_url",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "host",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "download_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "http_status",
+          "type": "INTEGER"
+        },
+        {
+          "name": "content_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "size_bytes",
+          "type": "BIGINT"
+        },
+        {
+          "name": "sha256",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "local_path",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "fetched_at",
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "name": "error",
+          "type": "VARCHAR"
+        }
+      ],
+      "size_bytes": 16885041,
+      "sha256": "3ccca88c9a35b4809711f0343a9be5faca0b5a76cd7ba4f66dce49f207c689a0",
+      "verified": true
+    },
+    {
+      "name": "v_procurement_contract",
+      "kind": "view",
+      "file": "v_procurement_contract.parquet",
+      "rows": 138568,
+      "columns": [
+        {
+          "name": "budget_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "row_num",
+          "type": "INTEGER"
+        },
+        {
+          "name": "contract_group_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "contract_number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "reference_number",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "contract_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "paid_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "advance_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "paid_advance_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "start_date",
+          "type": "DATE"
+        },
+        {
+          "name": "end_date",
+          "type": "DATE"
+        },
+        {
+          "name": "beneficiary_name_hy",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "snapshot_date",
+          "type": "DATE"
+        },
+        {
+          "name": "file_id",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "unpaid_value",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "attachment_count",
+          "type": "BIGINT"
+        }
+      ],
+      "size_bytes": 4835184,
+      "sha256": "f0519b7288d59aee87feca8e6ddbd869ce378b03e312bb5c6a67ed671b9e10e3",
+      "verified": true
+    }
+  ]
+}

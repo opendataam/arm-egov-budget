@@ -51,12 +51,17 @@ CREATE TABLE meta_file (
     local_path VARCHAR NOT NULL,
     size_bytes BIGINT,
     sha256 VARCHAR,
+    compression VARCHAR,
+    compressed_size_bytes BIGINT,
+    compressed_sha256 VARCHAR,
     source_rows INTEGER,
     parsed_rows INTEGER,
     parse_status VARCHAR NOT NULL,
     parse_errors_json JSON NOT NULL
 );
 COMMENT ON TABLE meta_file IS 'One of six XML datasets per probed year, including unavailable files, checksums and XML recovery diagnostics.';
+COMMENT ON COLUMN meta_file.compression IS 'zstd for repository-stored compressed XML; NULL for legacy uncompressed files or unavailable sources.';
+COMMENT ON COLUMN meta_file.compressed_sha256 IS 'SHA-256 of the .zst file; sha256 always verifies the original XML bytes.';
 COMMENT ON COLUMN meta_file.parse_status IS 'ok | recovered | not_found. Recovered files remain available byte-for-byte in data/raw.';
 
 CREATE TABLE meta_field (

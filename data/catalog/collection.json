@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-04T05:01:16.147677+00:00",
+  "collected_at": "2026-12-04T09:23:59.378915+00:00",
   "source": "https://www.e-gov.am/interactive-budget/",
   "current_year": 2026,
   "listed_archive_years": [
@@ -52,5 +52,9 @@
     "GOV_ITEM",
     "GOV_MIN"
   ],
-  "n_files_available": 54
+  "n_files_available": 54,
+  "xml_compression": "zstd",
+  "zstd_level": 19,
+  "xml_original_bytes": 71701419,
+  "xml_compressed_bytes": 8066347
 }

@@ -11,7 +11,7 @@
     "is_current": false,
     "listed_on_main": true,
     "recognized_section": true,
-    "fetched_at": "2026-12-04T05:01:16.147677+00:00",
+    "fetched_at": "2026-12-04T09:23:59.378915+00:00",
     "size_bytes": 10519,
     "sha256": "9ffc28bd5e41a9696e3681375a55bc13fe471d93eaaecc86abaea53f12c39865",
     "local_path": "data/raw/pages/hy/2016.html"
@@ -28,7 +28,7 @@
     "is_current": false,
     "listed_on_main": true,
     "recognized_section": true,
-    "fetched_at": "2026-12-04T05:01:16.147677+00:00",
+    "fetched_at": "2026-12-04T09:23:59.378915+00:00",
     "size_bytes": 10519,
     "sha256": "69bff8bdc0c90a2733ec5fcc141cfade34986aa43151b4258725c881584f833e",
     "local_path": "data/raw/pages/hy/2017.html"
@@ -45,7 +45,7 @@
     "is_current": false,
     "listed_on_main": false,
     "recognized_section": true,
-    "fetched_at": "2026-12-04T05:01:16.147677+00:00",
+    "fetched_at": "2026-12-04T09:23:59.378915+00:00",
     "size_bytes": 10519,
     "sha256": "04114e40a6a9e90c8df8d4b3ef2cc981626cb82595c6fb3f0e4a072a14f26ec0",
     "local_path": "data/raw/pages/hy/2018.html"
@@ -62,7 +62,7 @@
     "is_current": false,
     "listed_on_main": true,
     "recognized_section": true,
-    "fetched_at": "2026-12-04T05:01:16.147677+00:00",
+    "fetched_at": "2026-12-04T09:23:59.378915+00:00",
     "size_bytes": 10519,
     "sha256": "0a10239b7bf01441a4159cf77d585ecfb65a4342d445aeca2e8ea0399db67318",
     "local_path": "data/raw/pages/hy/2019.html"
@@ -79,7 +79,7 @@
     "is_current": false,
     "listed_on_main": true,
     "recognized_section": true,
-    "fetched_at": "2026-12-04T05:01:16.147677+00:00",
+    "fetched_at": "2026-12-04T09:23:59.378915+00:00",
     "size_bytes": 10519,
     "sha256": "38824653294ce09ea4ad9d0e31d69a0e37dbcfcc31296ebea1cbabfd3598076b",
     "local_path": "data/raw/pages/hy/2020.html"
@@ -96,7 +96,7 @@
     "is_current": false,
     "listed_on_main": true,
     "recognized_section": true,
-    "fetched_at": "2026-12-04T05:01:16.147677+00:00",
+    "fetched_at": "2026-12-04T09:23:59.378915+00:00",
     "size_bytes": 10519,
     "sha256": "e89415f0c89b290bc177d8eb84e0e277eed321d3f77fbdbb074c75e7224b3e9c",
     "local_path": "data/raw/pages/hy/2021.html"
@@ -113,7 +113,7 @@
     "is_current": false,
     "listed_on_main": true,
     "recognized_section": true,
-    "fetched_at": "2026-12-04T05:01:16.147677+00:00",
+    "fetched_at": "2026-12-04T09:23:59.378915+00:00",
     "size_bytes": 10519,
     "sha256": "5d4bcd1b7da72103918060eb257905e82e5c6d47f083ad8fb5f778b260ba64ab",
     "local_path": "data/raw/pages/hy/2022.html"
@@ -130,7 +130,7 @@
     "is_current": false,
     "listed_on_main": true,
     "recognized_section": true,
-    "fetched_at": "2026-12-04T05:01:16.147677+00:00",
+    "fetched_at": "2026-12-04T09:23:59.378915+00:00",
     "size_bytes": 10519,
     "sha256": "ba564dcfe1ab6b094c49c557ba738dfafed2b8dc375dfb5d0415d1efaf91ad1f",
     "local_path": "data/raw/pages/hy/2023.html"
@@ -147,7 +147,7 @@
     "is_current": false,
     "listed_on_main": true,
     "recognized_section": true,
-    "fetched_at": "2026-12-04T05:01:16.147677+00:00",
+    "fetched_at": "2026-12-04T09:23:59.378915+00:00",
     "size_bytes": 10519,
     "sha256": "618a1bc8c2d89ddffe5ede56051a2f35a7b1d77dd3ba456a946145619b4d2c5d",
     "local_path": "data/raw/pages/hy/2024.html"
@@ -164,7 +164,7 @@
     "is_current": false,
     "listed_on_main": false,
     "recognized_section": true,
-    "fetched_at": "2026-12-04T05:01:16.147677+00:00",
+    "fetched_at": "2026-12-04T09:23:59.378915+00:00",
     "size_bytes": 10519,
     "sha256": "1776987e18790367fa9fcd043c10d8aa6fc73ca465582089d3827663a560cc7e",
     "local_path": "data/raw/pages/hy/2025.html"
@@ -181,7 +181,7 @@
     "is_current": true,
     "listed_on_main": true,
     "recognized_section": true,
-    "fetched_at": "2026-12-04T05:01:16.147677+00:00",
+    "fetched_at": "2026-12-04T09:23:59.378915+00:00",
     "size_bytes": 11397,
     "sha256": "dc0081784d44fa67bc3116e25b781e83af776c8fee423cea7ca962de2397cf39",
     "local_path": "data/raw/pages/hy/2026.html"
@@ -198,7 +198,7 @@
     "is_current": false,
     "listed_on_main": false,
     "recognized_section": false,
-    "fetched_at": "2026-12-04T05:01:16.147677+00:00",
+    "fetched_at": "2026-12-04T09:23:59.378915+00:00",
     "size_bytes": 32646,
     "sha256": "c5789e570a00a9b4b7d4db176be50557563279457535c25f4cc1e9127bc053e0",
     "local_path": "data/raw/pages/en/index.html"
@@ -215,7 +215,7 @@
     "is_current": false,
     "listed_on_main": false,
     "recognized_section": false,
-    "fetched_at": "2026-12-04T05:01:16.147677+00:00",
+    "fetched_at": "2026-12-04T09:23:59.378915+00:00",
     "size_bytes": 194,
     "sha256": "8baa0d4a05ad450185e8c2c9454225765daf0444ed363350db400d8ef2171fee",
     "local_path": "data/raw/pages/ru/index.html"

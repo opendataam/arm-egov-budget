@@ -6,8 +6,9 @@ from lxml import html
 
 from . import config
 from .http import Client
+from .storage import write_compressed_bytes
 from .utils import clean_text, sha256_bytes, utc_now, write_json
-from .xml import parse_xml
+from .xml import parse_xml_bytes
 
 log = logging.getLogger(__name__)
 
@@ -89,23 +90,23 @@ def collect() -> None:
             url = f"{page['data_base_url'].rstrip('/')}/{dataset}.XML"
             response = client.get(url, allow_not_found=True)
             file_id = f"{year}_{dataset.lower()}"
-            path = config.XML_DIR / str(year) / f"{dataset}.XML"
+            path = config.XML_DIR / str(year) / f"{dataset}.XML.zst"
             record = {
                 "file_id": file_id, "budget_year": year, "dataset": dataset,
                 "source_lang": "hy", "url": url, "http_status": response.status_code,
                 "fetched_at": fetched_at, "local_path": path.relative_to(config.ROOT).as_posix(),
                 "size_bytes": None, "sha256": None, "source_rows": None, "parsed_rows": None,
+                "compression": None, "compressed_size_bytes": None, "compressed_sha256": None,
                 "parse_status": "not_found" if response.status_code == 404 else "downloaded",
                 "parse_errors": [],
             }
             if response.status_code == 200:
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_bytes(response.content)
-                parsed = parse_xml(path)
+                parsed = parse_xml_bytes(response.content, url)
                 record.update({
                     "size_bytes": len(response.content), "sha256": sha256_bytes(response.content),
                     "source_rows": parsed.source_rows, "parsed_rows": len(parsed.rows),
                     "parse_status": parsed.status, "parse_errors": parsed.errors,
+                    **write_compressed_bytes(response.content, path),
                 })
             files.append(record)
             log.info("%s %s: HTTP %s, %s rows", year, dataset, response.status_code, record["parsed_rows"] or 0)
@@ -118,5 +119,8 @@ def collect() -> None:
         "unavailable_years": sorted(set(years) - set(published_years)),
         "localized_sections": {lang: next(record["recognized_section"] for record in pages if record["page_id"] == f"{lang}_root") for lang in ("en", "ru")},
         "datasets": list(config.DATASETS), "n_files_available": sum(record["http_status"] == 200 for record in files),
+        "xml_compression": "zstd", "zstd_level": config.ZSTD_LEVEL,
+        "xml_original_bytes": sum(record["size_bytes"] or 0 for record in files),
+        "xml_compressed_bytes": sum(record["compressed_size_bytes"] or 0 for record in files),
     })
     log.info("Collected %d available XML files for years %s", sum(record["http_status"] == 200 for record in files), published_years)

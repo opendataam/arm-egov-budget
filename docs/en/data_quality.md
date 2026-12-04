@@ -4,13 +4,15 @@ Generated from DuckDB by `make docs`; do not edit manually.
 
 The database contains **323,292 raw XML rows**, **33,072 allocations**, **138,568 contracts** and **399,421 attachment links** (386,410 unique URLs).
 
+**Verified compressed storage:** DuckDB 152.3 → 54.0 MiB; source XML 68.4 → 7.7 MiB; Parquet 57.7 MiB. All Parquet objects passed exact two-way comparison, and restored XML/DuckDB bytes passed SHA-256 checks.
+
 | check | status |
 |---|---|
 | Available XML files | PASS |
 | Source/parsed row counts | PASS |
 | XML control-byte recovery | WARN |
 | Source year gaps | WARN |
-| Translation coverage | WARN |
+| Translation coverage | PASS |
 | Exact functional classification labels | WARN |
 | Ministry labels | WARN |
 | Expense-item labels | PASS |

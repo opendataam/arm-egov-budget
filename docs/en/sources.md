@@ -23,7 +23,7 @@ Each available year has six files. Archive URLs use `/budget_archive/<year>/data
 | `GOV_ITEM.XML` | expense-item codebook | `dim_expense_item` |
 | `GOV_MIN.XML` | ministry/institution codebook | `dim_ministry` |
 
-The XML follows a `DATAPACKET` structure: `METADATA/FIELDS/FIELD` defines attributes and `ROWDATA/ROW` carries records. Original field definitions are loaded into `meta_field`; every parsed row is also available as JSON in `raw_xml_row`.
+The XML follows a `DATAPACKET` structure: `METADATA/FIELDS/FIELD` defines attributes and `ROWDATA/ROW` carries records. Original field definitions are loaded into `meta_field`; every parsed row is also available as JSON in `raw_xml_row`. Repository sources are stored only as `.XML.zst` at level 19. `meta_file` retains original and compressed paths, byte sizes and SHA-256 values; builds decompress in memory and never require an uncompressed XML copy.
 
 ## Procurement documents
 
@@ -39,14 +39,17 @@ Mass retrieval is deliberately a separate command because the full external corp
 ## Local snapshot and provenance
 
 ```text
-data/raw/pages/                 source HTML and language probes
-data/raw/xml/<year>/            original XML bytes
-data/raw/attachments/           explicitly downloaded documents
-data/catalog/collection.json    discovered/published/unavailable years
+data/raw/pages/                 source HTML and language probes (not versioned)
+data/raw/xml/<year>/*.XML.zst   compressed original XML (versioned)
+data/raw/attachments/           explicitly downloaded documents (not versioned)
+data/arm_egov_budget.duckdb.zst verified compressed database (versioned)
+data/parquet/                   20 compressed Parquet objects + manifest (versioned)
+data/catalog/collection.json    discovered/published/unavailable years and XML compression sizes
 data/catalog/pages.json         page URLs, response metadata and SHA-256
-data/catalog/files.json         every expected XML URL, status and parse result
+data/catalog/files.json         every expected XML URL, status, original/compressed hashes and parse result
+data/catalog/snapshot.json      verified DuckDB/XML/Parquet sizes, hashes and release bundles
 data/catalog/attachments.csv    contract-attachment relationships
 data/catalog/attachment_downloads.csv  persistent per-URL retrieval state
 ```
 
-`data/raw/` and the working DuckDB file are excluded from git; the manifests and translation memory are suitable for version control. A rebuild verifies every available XML file against its manifest SHA-256 before parsing it.
+Uncompressed XML and working DuckDB files are not retained or versioned. The `.XML.zst`, `.duckdb.zst` and `data/parquet/` artifacts are versioned. A rebuild verifies both compressed and original SHA-256 values while reading XML in memory. `make extract-xml` can restore original XML alongside the preserved compressed sources; `make decompress` restores the working DuckDB after checking the snapshot manifest.

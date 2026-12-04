@@ -11,6 +11,12 @@ TRANSLATIONS_DIR = DATA_DIR / "translations"
 SQL_DIR = ROOT / "sql"
 DOCS_DIR = ROOT / "docs"
 DUCKDB_PATH = DATA_DIR / "arm_egov_budget.duckdb"
+ZSTD_PATH = DATA_DIR / "arm_egov_budget.duckdb.zst"
+PARQUET_DIR = DATA_DIR / "parquet"
+RELEASE_DIR = DATA_DIR / "release"
+PARQUET_ZIP_PATH = RELEASE_DIR / "arm_egov_budget-parquet.zip"
+XML_ZIP_PATH = RELEASE_DIR / "arm_egov_budget-xml-zst.zip"
+ZSTD_LEVEL = 19
 
 BASE_URL = "https://www.e-gov.am"
 SECTION_URL = f"{BASE_URL}/interactive-budget/"

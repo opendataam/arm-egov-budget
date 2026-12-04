@@ -4,7 +4,7 @@ import logging
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="arm-egov-budget")
-    parser.add_argument("command", choices=("collect", "build", "translate", "attachments", "docs", "qc"))
+    parser.add_argument("command", choices=("collect", "build", "translate", "attachments", "docs", "qc", "snapshot", "decompress", "compress-sources", "extract-xml"))
     parser.add_argument("--offline", action="store_true", help="Refresh the translation manifest without network requests")
     parser.add_argument("--limit", type=int, help="Maximum number of attachments to download in this run")
     parser.add_argument("--host", help="Only download attachments for this exact URL host")
@@ -30,3 +30,15 @@ def main() -> None:
     elif args.command == "qc":
         from .build import print_qc
         print_qc()
+    elif args.command == "snapshot":
+        from .snapshot import create_snapshot
+        create_snapshot()
+    elif args.command == "decompress":
+        from .storage import decompress_database
+        decompress_database()
+    elif args.command == "compress-sources":
+        from .storage import migrate_xml
+        migrate_xml()
+    elif args.command == "extract-xml":
+        from .storage import extract_xml
+        extract_xml()

@@ -50,6 +50,9 @@ One of six XML datasets per probed year, including unavailable files, checksums 
 | `local_path` | VARCHAR |  |
 | `size_bytes` | BIGINT |  |
 | `sha256` | VARCHAR |  |
+| `compression` | VARCHAR | zstd for repository-stored compressed XML; NULL for legacy uncompressed files or unavailable sources. |
+| `compressed_size_bytes` | BIGINT |  |
+| `compressed_sha256` | VARCHAR | SHA-256 of the .zst file; sha256 always verifies the original XML bytes. |
 | `source_rows` | INTEGER |  |
 | `parsed_rows` | INTEGER |  |
 | `parse_status` | VARCHAR | ok \| recovered \| not_found. Recovered files remain available byte-for-byte in data/raw. |

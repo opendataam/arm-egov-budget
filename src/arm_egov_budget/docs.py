@@ -3,6 +3,8 @@ import logging
 import duckdb
 
 from . import config
+from .storage import readable_database
+from .utils import read_json
 
 log = logging.getLogger(__name__)
 PREFIXES = [("meta_", "Metadata and provenance"), ("dim_", "Trilingual dimensions"), ("raw_", "Generic source rows"),
@@ -11,9 +13,10 @@ PREFIXES = [("meta_", "Metadata and provenance"), ("dim_", "Trilingual dimension
 TEXT = {
     "en": {
         "inventory": "Source inventory", "quality": "Data quality", "generated": "Generated from DuckDB by `make docs`; do not edit manually.",
-        "inventory_summary": "The catalogue contains **{available} available XML files** ({size:.1f} MiB) for **{years} published years**. The 2018 and 2025 dataset URLs return HTTP 404 and remain in the manifest.",
-        "inventory_headers": ["year", "dataset", "HTTP", "rows", "size, KiB", "parse", "source"],
+        "inventory_summary": "The catalogue contains **{available} available .XML.zst files** ({compressed:.1f} MiB compressed from {size:.1f} MiB) for **{years} published years**. The 2018 and 2025 dataset URLs return HTTP 404 and remain in the manifest.",
+        "inventory_headers": ["year", "dataset", "HTTP", "rows", "original, KiB", "zstd, KiB", "parse", "source"],
         "quality_summary": "The database contains **{raw:,} raw XML rows**, **{allocations:,} allocations**, **{contracts:,} contracts** and **{attachments:,} attachment links** ({urls:,} unique URLs).",
+        "storage_summary": "**Verified compressed storage:** DuckDB {db_original:.1f} → {db_compressed:.1f} MiB; source XML {xml_original:.1f} → {xml_compressed:.1f} MiB; Parquet {parquet:.1f} MiB. All Parquet objects passed exact two-way comparison, and restored XML/DuckDB bytes passed SHA-256 checks.",
         "quality_headers": ["check", "status"],
         "checks": {"available_xml_files": "Available XML files", "xml_row_counts": "Source/parsed row counts", "xml_recovery": "XML control-byte recovery",
                    "source_year_gaps": "Source year gaps", "translation_coverage": "Translation coverage", "allocation_group_labels": "Exact functional classification labels",
@@ -29,9 +32,10 @@ TEXT = {
     },
     "hy": {
         "inventory": "Աղբյուրների գրանցամատյան", "quality": "Տվյալների որակ", "generated": "Ստեղծվել է DuckDB-ից `make docs` հրամանով․ ձեռքով մի խմբագրեք։",
-        "inventory_summary": "Գրանցամատյանը ներառում է **{available} հասանելի XML ֆայլ** ({size:.1f} ՄԲ) **{years} հրապարակված տարիների** համար։ 2018 և 2025 թվականների տվյալների URL-ները վերադարձնում են HTTP 404 և պահպանվում են գրանցամատյանում։",
-        "inventory_headers": ["տարի", "տվյալների խումբ", "HTTP", "տողեր", "չափ, ԿԲ", "վերլուծություն", "աղբյուր"],
+        "inventory_summary": "Գրանցամատյանը ներառում է **{available} հասանելի .XML.zst ֆայլ** ({compressed:.1f} ՄԲ սեղմված՝ սկզբնական {size:.1f} ՄԲ-ից) **{years} հրապարակված տարիների** համար։ 2018 և 2025 թվականների տվյալների URL-ները վերադարձնում են HTTP 404 և պահպանվում են գրանցամատյանում։",
+        "inventory_headers": ["տարի", "տվյալների խումբ", "HTTP", "տողեր", "սկզբնական, ԿԲ", "zstd, ԿԲ", "վերլուծություն", "աղբյուր"],
         "quality_summary": "Բազան ներառում է **{raw:,} սկզբնական XML տող**, **{allocations:,} բյուջետային դիրք**, **{contracts:,} պայմանագիր** և **{attachments:,} հավելվածի հղում** ({urls:,} եզակի URL)։",
+        "storage_summary": "**Ստուգված սեղմված պահոց.** DuckDB՝ {db_original:.1f} → {db_compressed:.1f} ՄԲ, սկզբնական XML՝ {xml_original:.1f} → {xml_compressed:.1f} ՄԲ, Parquet՝ {parquet:.1f} ՄԲ։ Բոլոր Parquet օբյեկտները անցել են ճշգրիտ երկկողմ համեմատություն, իսկ վերականգնված XML/DuckDB բայթերը՝ SHA-256 ստուգում։",
         "quality_headers": ["ստուգում", "կարգավիճակ"],
         "checks": {"available_xml_files": "Հասանելի XML ֆայլեր", "xml_row_counts": "Սկզբնական/վերլուծված տողերի քանակ", "xml_recovery": "XML կառավարման բայթերի մաքրում",
                    "source_year_gaps": "Տարիների բացակայություն", "translation_coverage": "Թարգմանությունների լրիվություն", "allocation_group_labels": "Գործառնական դասակարգման ճշգրիտ պիտակներ",
@@ -47,9 +51,10 @@ TEXT = {
     },
     "ru": {
         "inventory": "Перечень источников", "quality": "Качество данных", "generated": "Создано из DuckDB командой `make docs`; не редактировать вручную.",
-        "inventory_summary": "Каталог содержит **{available} доступных XML-файлов** ({size:.1f} МиБ) за **{years} опубликованных лет**. URL наборов за 2018 и 2025 годы возвращают HTTP 404 и сохранены в манифесте.",
-        "inventory_headers": ["год", "набор", "HTTP", "строк", "размер, КиБ", "разбор", "источник"],
+        "inventory_summary": "Каталог содержит **{available} доступных файлов .XML.zst** ({compressed:.1f} МиБ после сжатия; {size:.1f} МиБ исходных данных) за **{years} опубликованных лет**. URL наборов за 2018 и 2025 годы возвращают HTTP 404 и сохранены в манифесте.",
+        "inventory_headers": ["год", "набор", "HTTP", "строк", "исходный, КиБ", "zstd, КиБ", "разбор", "источник"],
         "quality_summary": "База содержит **{raw:,} исходных XML-строк**, **{allocations:,} бюджетных записей**, **{contracts:,} договоров** и **{attachments:,} ссылок на вложения** ({urls:,} уникальных URL).",
+        "storage_summary": "**Проверенное сжатое хранилище:** DuckDB {db_original:.1f} → {db_compressed:.1f} МиБ; исходный XML {xml_original:.1f} → {xml_compressed:.1f} МиБ; Parquet {parquet:.1f} МиБ. Все объекты Parquet прошли точное двустороннее сравнение, а восстановленные байты XML/DuckDB — проверку SHA-256.",
         "quality_headers": ["проверка", "статус"],
         "checks": {"available_xml_files": "Доступные XML-файлы", "xml_row_counts": "Число исходных/разобранных строк", "xml_recovery": "Очистка управляющих байтов XML",
                    "source_year_gaps": "Пропуски лет", "translation_coverage": "Полнота переводов", "allocation_group_labels": "Точные названия функциональной классификации",
@@ -76,19 +81,21 @@ def row(values) -> str:
 
 def write_inventory(connection) -> None:
     files = connection.execute("""
-        SELECT budget_year, dataset, http_status, parsed_rows, round(size_bytes / 1024.0), parse_status, url
+        SELECT budget_year, dataset, http_status, parsed_rows, round(size_bytes / 1024.0),
+               round(compressed_size_bytes / 1024.0), parse_status, url
         FROM meta_file ORDER BY budget_year, dataset
     """).fetchall()
     available = [record for record in files if record[2] == 200]
     years = len({record[0] for record in available})
     size = sum(record[4] or 0 for record in available) / 1024
+    compressed = sum(record[5] or 0 for record in available) / 1024
     for lang, text in TEXT.items():
         lines = [f"# {text['inventory']}", "", text["generated"], "",
-                 text["inventory_summary"].format(available=len(available), size=size, years=years), "",
+                 text["inventory_summary"].format(available=len(available), size=size, compressed=compressed, years=years), "",
                  row(text["inventory_headers"]), "|" + "---|" * len(text["inventory_headers"])]
-        for year, dataset, status, rows, kb, parse_status, url in files:
+        for year, dataset, status, rows, kb, compressed_kb, parse_status, url in files:
             source = f"[{dataset}.XML]({url})" if status == 200 else dataset
-            lines.append(row([year, dataset, status, rows, kb, parse_status, source]))
+            lines.append(row([year, dataset, status, rows, kb, compressed_kb, parse_status, source]))
         path = config.DOCS_DIR / lang / "inventory.md"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -101,10 +108,20 @@ def write_quality(connection) -> None:
                (SELECT count(*) FROM attachment_download)
     """).fetchone()
     checks = dict(connection.execute("SELECT check_name, status FROM qc_summary").fetchall())
+    snapshot = read_json(config.CATALOG_DIR / "snapshot.json", {})
     for lang, text in TEXT.items():
+        storage = ""
+        if snapshot:
+            storage = text["storage_summary"].format(
+                db_original=snapshot["source_database"]["size_bytes"] / 1024**2,
+                db_compressed=snapshot["compressed_database"]["size_bytes"] / 1024**2,
+                xml_original=snapshot["source_xml"]["original_bytes"] / 1024**2,
+                xml_compressed=snapshot["source_xml"]["compressed_bytes"] / 1024**2,
+                parquet=snapshot["parquet_size_bytes"] / 1024**2,
+            )
         lines = [f"# {text['quality']}", "", text["generated"], "",
                  text["quality_summary"].format(raw=counts[0], allocations=counts[1], contracts=counts[2], attachments=counts[3], urls=counts[4]), "",
-                 row(text["quality_headers"]), "|---|---|"]
+                 storage, "", row(text["quality_headers"]), "|---|---|"]
         for name, title in text["checks"].items():
             lines.append(row([title, checks.get(name, "")]))
         for name, status in checks.items():
@@ -150,11 +167,10 @@ def write_dictionary(connection) -> None:
 
 
 def generate() -> None:
-    if not config.DUCKDB_PATH.exists():
-        raise FileNotFoundError("Build the database first")
-    connection = duckdb.connect(str(config.DUCKDB_PATH), read_only=True)
-    write_inventory(connection)
-    write_quality(connection)
-    write_dictionary(connection)
-    connection.close()
+    with readable_database() as path:
+        connection = duckdb.connect(str(path), read_only=True)
+        write_inventory(connection)
+        write_quality(connection)
+        write_dictionary(connection)
+        connection.close()
     log.info("Generated the data dictionary, inventories and quality reports in three languages")

@@ -23,7 +23,7 @@
 | `GOV_ITEM.XML` | справочник статей расходов | `dim_expense_item` |
 | `GOV_MIN.XML` | справочник министерств и учреждений | `dim_ministry` |
 
-XML использует структуру `DATAPACKET`: `METADATA/FIELDS/FIELD` описывает атрибуты, а `ROWDATA/ROW` содержит записи. Определения полей загружаются в `meta_field`; каждая разобранная строка также доступна в JSON в `raw_xml_row`.
+XML использует структуру `DATAPACKET`: `METADATA/FIELDS/FIELD` описывает атрибуты, а `ROWDATA/ROW` содержит записи. Определения полей загружаются в `meta_field`; каждая разобранная строка также доступна в JSON в `raw_xml_row`. В репозитории источники хранятся только как `.XML.zst` на уровне 19. `meta_file` сохраняет пути, размеры и SHA-256 исходных и сжатых данных; сборка распаковывает XML в память и не требует несжатой копии.
 
 ## Документы закупок
 
@@ -39,14 +39,17 @@ XML использует структуру `DATAPACKET`: `METADATA/FIELDS/FIELD
 ## Локальный снимок и происхождение
 
 ```text
-data/raw/pages/                 исходные HTML и языковые проверки
-data/raw/xml/<year>/            исходные байты XML
-data/raw/attachments/           явно скачанные документы
-data/catalog/collection.json    обнаруженные/опубликованные/отсутствующие годы
+data/raw/pages/                 исходные HTML и языковые проверки (не версионируются)
+data/raw/xml/<year>/*.XML.zst   сжатый исходный XML (версионируется)
+data/raw/attachments/           явно скачанные документы (не версионируются)
+data/arm_egov_budget.duckdb.zst проверенная сжатая база (версионируется)
+data/parquet/                   20 сжатых объектов Parquet + manifest (версионируются)
+data/catalog/collection.json    обнаруженные/опубликованные/отсутствующие годы и размеры сжатия XML
 data/catalog/pages.json         URL страниц, ответы и SHA-256
-data/catalog/files.json         каждый ожидаемый XML URL, статус и результат разбора
+data/catalog/files.json         каждый ожидаемый XML URL, статус, исходные/сжатые хеши и разбор
+data/catalog/snapshot.json      проверенные размеры/хеши DuckDB/XML/Parquet и релизные пакеты
 data/catalog/attachments.csv    связи договоров и вложений
 data/catalog/attachment_downloads.csv  постоянное состояние каждого URL
 ```
 
-`data/raw/` и рабочая база исключены из git; манифесты и память переводов пригодны для версионирования. Перед разбором сборка проверяет SHA-256 каждого доступного XML по манифесту.
+Несжатые XML и рабочая DuckDB не сохраняются и не версионируются. `.XML.zst`, `.duckdb.zst` и `data/parquet/` версионируются. При чтении XML в память сборка проверяет SHA-256 и сжатых, и исходных байтов. `make extract-xml` восстанавливает исходные XML рядом с сохранёнными `.zst`, а `make decompress` восстанавливает рабочую DuckDB после проверки manifest снапшота.

@@ -125,7 +125,7 @@ def update_database(connection, records):
 
 def download_all(limit: int | None = None, host: str | None = None) -> None:
     if not config.DUCKDB_PATH.exists():
-        raise FileNotFoundError("Build the database first")
+        raise FileNotFoundError("Build the database first or restore it with make decompress")
     records = read_downloads()
     if not records:
         raise FileNotFoundError("The attachment catalogue is empty; run make build")

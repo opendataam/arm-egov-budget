@@ -8,9 +8,10 @@ from urllib.parse import urljoin, urlparse
 import duckdb
 
 from . import config
+from .storage import readable_database, source_bytes
 from .translations import translated, translation_map
-from .utils import clean_text, read_json, sha256_file, stable_id
-from .xml import attributes_json, parse_xml
+from .utils import clean_text, read_json, stable_id
+from .xml import attributes_json, parse_xml_bytes
 
 log = logging.getLogger(__name__)
 
@@ -93,7 +94,7 @@ def write_downloads(records) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(".tmp")
     with temporary.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for record in sorted(records, key=lambda value: value["resolved_url"]):
             writer.writerow({field: record.get(field) or "" for field in fields})
@@ -105,7 +106,7 @@ def write_attachment_catalog(records) -> None:
               "attachment_kind", "attachment_seq", "original_reference", "resolved_url", "file_id"]
     path = config.CATALOG_DIR / "attachments.csv"
     with path.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(records)
 
@@ -156,9 +157,7 @@ def build() -> None:
         pages = {record["budget_year"]: record for record in read_json(config.CATALOG_DIR / "pages.json", []) if record["lang"] == "hy"}
         for index, file in enumerate(files, 1):
             path = config.ROOT / file["local_path"]
-            if sha256_file(path) != file["sha256"]:
-                raise ValueError(f"SHA-256 changed for {path}")
-            parsed = parse_xml(path)
+            parsed = parse_xml_bytes(source_bytes(file), path)
             if len(parsed.rows) != file["parsed_rows"]:
                 raise ValueError(f"Row count changed for {path}")
             insert(connection, "meta_field", [{"file_id": file["file_id"], **field} for field in parsed.fields])
@@ -232,11 +231,10 @@ def build() -> None:
 
 
 def print_qc() -> None:
-    if not config.DUCKDB_PATH.exists():
-        raise FileNotFoundError("Build the database first")
-    connection = duckdb.connect(str(config.DUCKDB_PATH), read_only=True)
-    rows = connection.execute("SELECT check_name, status, details FROM qc_summary ORDER BY check_name").fetchall()
-    connection.close()
+    with readable_database() as path:
+        connection = duckdb.connect(str(path), read_only=True)
+        rows = connection.execute("SELECT check_name, status, details FROM qc_summary ORDER BY check_name").fetchall()
+        connection.close()
     for name, status, details in rows:
         print(f"{status:5} {name:36} {details}")
     if any(status == "ERROR" for _, status, _ in rows):
