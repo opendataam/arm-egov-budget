@@ -177,7 +177,7 @@ One source GOV_BUDGET row per budget classification, institution and expense ite
 | `plan_value` | DOUBLE | Original plan value; add change_value for the adjusted plan used by the website. |
 | `change_value` | DOUBLE |  |
 | `amount_value` | DOUBLE | Executed/spent value published in AMOUNT. |
-| `contract_group_id` | VARCHAR | CONTID linking this allocation to procurement_contract rows; not a contract identifier. |
+| `contract_group_id` | VARCHAR | Source CONTID and potential link to same-year procurement_contract rows; not a contract identifier or a guaranteed foreign key. |
 | `snapshot_date` | DATE |  |
 | `file_id` | VARCHAR |  |
 
@@ -259,7 +259,7 @@ Persistent Armenian-English-Russian translation memory for classifications and p
 
 ## Data quality
 
-### `qc_summary` (table, 13 rows)
+### `qc_summary` (table, 15 rows)
 
 Structural, completeness, translation and attachment checks produced on every build.
 

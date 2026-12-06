@@ -20,7 +20,7 @@ make docs
 make notebook
 ```
 
-The build is atomic: `data/arm_egov_budget.building.duckdb` replaces the working database only after structural quality checks pass. `make snapshot` exports and verifies Parquet, creates and verifies the `.duckdb.zst`, then removes the working DuckDB. `make clean` removes only generated working/temporary files, not compressed sources, Parquet or manifests.
+The database, attachment catalogue and download-state catalogue are published together only after structural quality checks pass; a failed publication restores the previous files. `make snapshot` exports and verifies Parquet, creates and verifies the `.duckdb.zst`, then removes the working DuckDB. `make clean` removes only generated working/temporary files, not compressed sources, Parquet or manifests.
 
 ## Refresh sources
 

@@ -1,6 +1,6 @@
 [project]
 name = "arm-egov-budget"
-version = "0.1.0"
+version = "0.1.1"
 description = "Collector and trilingual DuckDB database for Armenia's e-gov interactive budget"
 readme = "README.md"
 requires-python = ">=3.10"

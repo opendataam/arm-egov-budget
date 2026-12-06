@@ -1,17 +1,17 @@
 {
   "format_version": 2,
-  "created_at": "2026-12-04T09:26:48.603811+00:00",
+  "created_at": "2026-12-06T14:59:58.050681+00:00",
   "source_database": {
     "file": "arm_egov_budget.duckdb",
     "size_bytes": 159657984,
-    "sha256": "d3a64269224a49c0147ab5dc9b5d5af2cd858a0ec84f537db1c2722cce3a4f82"
+    "sha256": "ebd5fb7e517a200ccd91e4946bc624e672871e6abbdace2a0ec33098afa70f1a"
   },
   "compressed_database": {
     "file": "arm_egov_budget.duckdb.zst",
     "compression": "zstd",
     "level": 19,
-    "size_bytes": 56580349,
-    "sha256": "093b5440d832eddba4b6793c5d46127d278e9bf9014bb6fd72f64ae8526165f5"
+    "size_bytes": 56580498,
+    "sha256": "c4c690d5860161b108e93e94565d919232591e200002b30b87964686b4d7b9ea"
   },
   "source_xml": {
     "compression": "zstd",
@@ -22,7 +22,7 @@
     "uncompressed_files_removed": 0
   },
   "parquet_compression": "ZStandard",
-  "parquet_size_bytes": 60470263,
+  "parquet_size_bytes": 60472156,
   "verification": "Exact two-way EXCEPT ALL comparison for every table and view; decompressed XML and DuckDB SHA-256 verification",
   "compression_ratio": 2.822,
   "objects": [
@@ -686,7 +686,7 @@
       "name": "qc_summary",
       "kind": "table",
       "file": "qc_summary.parquet",
-      "rows": 13,
+      "rows": 15,
       "columns": [
         {
           "name": "check_name",
@@ -701,8 +701,8 @@
           "type": "VARCHAR"
         }
       ],
-      "size_bytes": 1387,
-      "sha256": "6a0a3b2eea1074eb8de473a8ed4f063c808bac39036a3b6ccc74f3ed2546d59d",
+      "size_bytes": 1626,
+      "sha256": "01553c0771eafceb82f69e08758241111a6835ba2a05940a5384c0429caa1a48",
       "verified": true
     },
     {
@@ -925,8 +925,8 @@
           "type": "DOUBLE"
         }
       ],
-      "size_bytes": 7441,
-      "sha256": "75fc39e2d94b93dff1ebb3285ca057bd394d98625e6126fd969cf4d8326e2900",
+      "size_bytes": 7469,
+      "sha256": "f18122770b487a76520cf2902e8ae044efc74399036de8a501fd41c894012053",
       "verified": true
     },
     {
@@ -980,8 +980,8 @@
           "type": "DOUBLE"
         }
       ],
-      "size_bytes": 34779,
-      "sha256": "e0ca4104d2f40e450e6bd472d5d0ba1f4518334699f7349137c8adb5eded8019",
+      "size_bytes": 34770,
+      "sha256": "5c1507416292c9d0b33a48849ec421dbb7f3ad6e7a46259baee214bddefd2552",
       "verified": true
     },
     {
@@ -1142,22 +1142,22 @@
           "type": "BIGINT"
         }
       ],
-      "size_bytes": 4835184,
-      "sha256": "f0519b7288d59aee87feca8e6ddbd869ce378b03e312bb5c6a67ed671b9e10e3",
+      "size_bytes": 4836819,
+      "sha256": "fb843ee2628708e585b87633d337acce34b35abee5eb9480433da0c615b740e6",
       "verified": true
     }
   ],
   "packages": {
     "parquet_zip": {
       "file": "arm_egov_budget-parquet.zip",
-      "size_bytes": 60476295,
-      "sha256": "3d3051eccf33f99234583014257879be16ded64ba3b6ca0ba57f9d8bb7b19097",
+      "size_bytes": 60478192,
+      "sha256": "b579c08e7198bbe8dcd27fbf98f7df4cc1f8ed3b16fae3dddb2b4e6ffa68d85a",
       "files": 21
     },
     "xml_zip": {
       "file": "arm_egov_budget-xml-zst.zip",
       "size_bytes": 8083105,
-      "sha256": "aadab96db4a6d1448a76b4ae9306ae7a5468b8053c86458fafc5b5cc534afa0e",
+      "sha256": "299bd90c05909cbd28a5b0075a965fde8506ae6ca86412ba4cb969d66f43c6f4",
       "files": 57
     }
   }

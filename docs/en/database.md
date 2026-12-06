@@ -48,6 +48,8 @@ Unused lower levels are represented by `0` in `GOV_GROUP`. Labels are year-speci
 
 Join contracts and attachments by **budget year + `contract_group_id` (`CONTID`) + `contract_number` (`CONTRACT`)**. `CONTID` alone identifies a contract group used by an allocation, not an individual contract. Contract numbers are not globally unique.
 
+An allocation's `CONTID` is not a guaranteed foreign key: many published allocations have no matching contract rows. See the current `allocation_contract_links` count in `qc_summary`.
+
 ## Monetary values and dates
 
 `PLAN`, `CHANGE`, `AMOUNT`, `CONTAMOUNT`, `PAYAMOUNT`, `PREAMOUNT` and `PAYPREAMOUNT` are loaded as double-precision numbers without scaling or intentional rounding, matching the website's JavaScript `Number` arithmetic. Source XML floating-point serialization can contain many fractional digits; exact attribute strings remain available in `raw_xml_row`. Aggregate floating-point results can differ in their last fractional digits with summation order. Values are interpreted as Armenian drams (AMD), but the XML files do not carry explicit unit metadata.

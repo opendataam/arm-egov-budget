@@ -1,3 +1,4 @@
+import os
 import sys
 import tempfile
 import time
@@ -11,14 +12,19 @@ from traitlets.config import Config
 
 ROOT = Path(__file__).resolve().parents[1]
 KERNEL = "python3"
+MAX_IPC_PATH_BYTES = 96
 
 
 def run(path: Path) -> None:
     notebook = nbformat.read(path, as_version=4)
     config = Config()
     if sys.platform != "win32":
+        ipc_path = Path(tempfile.mkdtemp(prefix="nbkernel-")) / "kernel"
+        if len(os.fsencode(ipc_path)) > MAX_IPC_PATH_BYTES:
+            ipc_path.parent.rmdir()
+            ipc_path = Path(tempfile.mkdtemp(prefix="nbkernel-", dir="/tmp")) / "kernel"
         config.KernelManager.transport = "ipc"
-        config.KernelManager.ip = str(Path(tempfile.mkdtemp(prefix="nbkernel-")) / "kernel")
+        config.KernelManager.ip = str(ipc_path)
     started = time.monotonic()
     NotebookClient(notebook, config=config, timeout=600, kernel_name=KERNEL, record_timing=False,
                    resources={"metadata": {"path": str(path.parent)}}).execute()

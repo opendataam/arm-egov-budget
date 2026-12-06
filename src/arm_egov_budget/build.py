@@ -1,6 +1,7 @@
 import csv
 import json
 import logging
+import os
 from datetime import datetime
 from itertools import islice
 from urllib.parse import urljoin, urlparse
@@ -88,9 +89,9 @@ def read_downloads() -> dict[str, dict]:
         return records
 
 
-def write_downloads(records) -> None:
+def write_downloads(records, path=None) -> None:
     fields = ["resolved_url", "host", "status", "http_status", "content_type", "size_bytes", "sha256", "local_path", "fetched_at", "error"]
-    path = config.CATALOG_DIR / "attachment_downloads.csv"
+    path = path or config.CATALOG_DIR / "attachment_downloads.csv"
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(".tmp")
     with temporary.open("w", encoding="utf-8", newline="") as stream:
@@ -101,14 +102,42 @@ def write_downloads(records) -> None:
     temporary.replace(path)
 
 
-def write_attachment_catalog(records) -> None:
+def write_attachment_catalog(records, path=None) -> None:
     fields = ["attachment_id", "budget_year", "source_row_num", "contract_group_id", "contract_number",
               "attachment_kind", "attachment_seq", "original_reference", "resolved_url", "file_id"]
-    path = config.CATALOG_DIR / "attachments.csv"
-    with path.open("w", encoding="utf-8", newline="") as stream:
+    path = path or config.CATALOG_DIR / "attachments.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(".tmp")
+    with temporary.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(records)
+    temporary.replace(path)
+
+
+def publish_files(replacements) -> None:
+    backups = {}
+    installed = []
+    try:
+        for _, destination in replacements:
+            backup = destination.with_name(destination.name + ".previous")
+            backup.unlink(missing_ok=True)
+            if destination.exists():
+                os.link(destination, backup)
+                backups[destination] = backup
+        for source, destination in replacements:
+            source.replace(destination)
+            installed.append(destination)
+    except Exception:
+        for destination in reversed(installed):
+            destination.unlink(missing_ok=True)
+        for destination, backup in reversed(list(backups.items())):
+            backup.replace(destination)
+        for backup in backups.values():
+            backup.unlink(missing_ok=True)
+        raise
+    for backup in backups.values():
+        backup.unlink(missing_ok=True)
 
 
 def load_metadata(connection, translations):
@@ -144,7 +173,10 @@ def load_metadata(connection, translations):
 def build() -> None:
     config.DATA_DIR.mkdir(parents=True, exist_ok=True)
     temporary = config.DATA_DIR / "arm_egov_budget.building.duckdb"
-    temporary.unlink(missing_ok=True)
+    staged_attachments = config.CATALOG_DIR / "attachments.csv.building"
+    staged_downloads = config.CATALOG_DIR / "attachment_downloads.csv.building"
+    for path in (temporary, staged_attachments, staged_downloads):
+        path.unlink(missing_ok=True)
     connection = duckdb.connect(str(temporary))
     translations = translation_map()
     attachments = []
@@ -209,8 +241,8 @@ def build() -> None:
             record["status"] = record.get("status") or "not_requested"
             downloads[url] = record
         insert(connection, "attachment_download", downloads.values())
-        write_attachment_catalog(attachments)
-        write_downloads(downloads.values())
+        write_attachment_catalog(attachments, staged_attachments)
+        write_downloads(downloads.values(), staged_downloads)
         insert(connection, "translation", [{"text_id": record["text_id"], "hy": hy, "en": record.get("en") or None,
                                             "ru": record.get("ru") or None, "method": record.get("method") or None,
                                             "reviewed": str(record.get("reviewed")).lower() == "true"}
@@ -222,11 +254,14 @@ def build() -> None:
         connection.close()
         if errors:
             raise RuntimeError(f"Database quality checks failed: {errors}")
-        temporary.replace(config.DUCKDB_PATH)
+        publish_files([(temporary, config.DUCKDB_PATH),
+                       (staged_attachments, config.CATALOG_DIR / "attachments.csv"),
+                       (staged_downloads, config.CATALOG_DIR / "attachment_downloads.csv")])
         log.info("Built %s: %s", config.DUCKDB_PATH, counts)
     except Exception:
         connection.close()
-        temporary.unlink(missing_ok=True)
+        for path in (temporary, staged_attachments, staged_downloads):
+            path.unlink(missing_ok=True)
         raise
 
 

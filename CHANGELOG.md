@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-06
+
+### Added
+
+- Quality checks for complete per-year dataset coverage, contract date anomalies and allocation-to-contract link coverage.
+
+### Fixed
+
+- Publish the database and attachment catalogues together with rollback on failure.
+- Generate inventory and quality notes from the current database instead of snapshot-specific constants.
+- Document that allocation `CONTID` values are not guaranteed foreign keys.
+- Execute notebooks successfully when the configured temporary IPC path is too long.
+
 ## [0.1.0] - 2026-12-04
 
 ### Added

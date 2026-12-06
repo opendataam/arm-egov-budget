@@ -149,7 +149,7 @@ CREATE TABLE budget_allocation (
 COMMENT ON TABLE budget_allocation IS 'One source GOV_BUDGET row per budget classification, institution and expense item. Values are unscaled.';
 COMMENT ON COLUMN budget_allocation.plan_value IS 'Original plan value; add change_value for the adjusted plan used by the website.';
 COMMENT ON COLUMN budget_allocation.amount_value IS 'Executed/spent value published in AMOUNT.';
-COMMENT ON COLUMN budget_allocation.contract_group_id IS 'CONTID linking this allocation to procurement_contract rows; not a contract identifier.';
+COMMENT ON COLUMN budget_allocation.contract_group_id IS 'Source CONTID and potential link to same-year procurement_contract rows; not a contract identifier or a guaranteed foreign key.';
 
 CREATE TABLE procurement_contract (
     budget_year INTEGER NOT NULL,

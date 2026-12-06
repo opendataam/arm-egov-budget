@@ -1,7 +1,26 @@
 INSERT INTO qc_summary
-SELECT 'available_xml_files', CASE WHEN count(*) > 0 AND count(*) = (SELECT n_files_available FROM meta_collection) THEN 'PASS' ELSE 'WARN' END,
-       count(*)::VARCHAR || ' available files; ' || sum(size_bytes)::VARCHAR || ' bytes'
-FROM meta_file WHERE http_status = 200;
+WITH expected AS (
+    SELECT years.value AS budget_year, datasets.value AS dataset
+    FROM meta_collection,
+         UNNEST(from_json(published_years_json, '["INTEGER"]')) AS years(value),
+         UNNEST(from_json(datasets_json, '["VARCHAR"]')) AS datasets(value)
+),
+availability AS (
+    SELECT e.budget_year, e.dataset, count(f.file_id) AS available
+    FROM expected e
+    LEFT JOIN meta_file f
+        ON f.budget_year = e.budget_year AND f.dataset = e.dataset AND f.http_status = 200
+    GROUP BY e.budget_year, e.dataset
+)
+SELECT 'available_xml_files',
+       CASE WHEN sum(available) = count(*)
+                 AND (SELECT count(*) FROM meta_file WHERE http_status = 200) = count(*)
+                 AND (SELECT n_files_available FROM meta_collection) = count(*)
+            THEN 'PASS' ELSE 'ERROR' END,
+       sum(available)::VARCHAR || '/' || count(*)::VARCHAR || ' expected files available; ' ||
+       (count(*) - sum(available))::VARCHAR || ' missing; ' ||
+       coalesce((SELECT sum(size_bytes) FROM meta_file WHERE http_status = 200), 0)::VARCHAR || ' bytes'
+FROM availability;
 
 INSERT INTO qc_summary
 SELECT 'xml_row_counts', CASE WHEN count(*) = 0 THEN 'PASS' ELSE 'ERROR' END,
@@ -64,12 +83,33 @@ LEFT JOIN dim_expense_item i USING (budget_year, item_code)
 WHERE i.name_hy IS NULL;
 
 INSERT INTO qc_summary
+SELECT 'allocation_contract_links', 'INFO',
+       count(*) FILTER (WHERE c.contract_group_id IS NULL)::VARCHAR || ' allocation rows without same-year contracts; ' ||
+       count(*) FILTER (WHERE c.contract_group_id IS NOT NULL)::VARCHAR || ' with contracts; CONTID is not a guaranteed foreign key'
+FROM budget_allocation a
+LEFT JOIN (SELECT DISTINCT budget_year, contract_group_id FROM procurement_contract) c
+    ON c.budget_year = a.budget_year AND c.contract_group_id = a.contract_group_id;
+
+INSERT INTO qc_summary
 SELECT 'contract_attachment_join', CASE WHEN count(*) = 0 THEN 'PASS' ELSE 'WARN' END,
        count(*)::VARCHAR || ' attachment rows without a matching contract in the same year'
 FROM contract_attachment a
 LEFT JOIN procurement_contract c
     ON c.budget_year = a.budget_year AND c.contract_group_id = a.contract_group_id AND c.contract_number = a.contract_number
 WHERE c.file_id IS NULL;
+
+INSERT INTO qc_summary
+WITH anomalies AS (
+    SELECT count(*) FILTER (WHERE end_date < start_date) AS reversed,
+           count(*) FILTER (WHERE start_date < DATE '2000-01-01' OR start_date > DATE '2100-01-01'
+                                 OR end_date < DATE '2000-01-01' OR end_date > DATE '2100-01-01') AS out_of_range,
+           min(start_date) AS first_start, max(start_date) AS last_start
+    FROM procurement_contract
+)
+SELECT 'contract_date_anomalies', CASE WHEN reversed = 0 AND out_of_range = 0 THEN 'PASS' ELSE 'WARN' END,
+       reversed::VARCHAR || ' end-before-start rows; ' || out_of_range::VARCHAR ||
+       ' rows with dates outside 2000-2100; start-date range ' || first_start::VARCHAR || ' to ' || last_start::VARCHAR
+FROM anomalies;
 
 INSERT INTO qc_summary
 SELECT 'attachment_downloads', 'INFO',
